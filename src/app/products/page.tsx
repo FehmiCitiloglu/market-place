@@ -3,8 +3,10 @@
 import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 const ProductsPage = () => {
+  const router = useRouter();
   const supabase = createClient();
 
   const [products, setProducts] = useState<Product[]>([]);
@@ -18,6 +20,7 @@ const ProductsPage = () => {
       setProducts(data);
     }
   };
+
   useEffect(() => {
     fetchProducts();
   }, []);
@@ -49,6 +52,13 @@ const ProductsPage = () => {
     }
   };
 
+  const goProductDetailPage = (id: string) => {
+    // Redirect to product detail page
+    // For now, just log the id
+
+    router.push(`/products/${id}`);
+  };
+
   return (
     <div className="container mx-auto p-4">
       <h1 className="text-2xl font-bold mb-4">Products</h1>
@@ -67,7 +77,7 @@ const ProductsPage = () => {
             />
             <div className="flex justify-between">
               <button
-                onClick={deleteProduct.bind(null, product.id)}
+                onClick={goProductDetailPage.bind(null, product.id)}
                 className="bg-indigo-500 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded w-half"
               >
                 Detail
