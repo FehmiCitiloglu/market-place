@@ -1,5 +1,14 @@
 import { createServerClient } from '@supabase/ssr'
+import { ResponseCookie } from 'next/dist/compiled/@edge-runtime/cookies'
 import { cookies } from 'next/headers'
+
+
+
+type OptionSetting = {
+  name: string
+  value: string
+  options: ResponseCookie
+}
 
 export async function createClient() {
   const cookieStore = await cookies()
@@ -14,9 +23,10 @@ export async function createClient() {
         getAll() {
           return cookieStore.getAll()
         },
-        setAll(cookiesToSet: { name: string; value: string; options: unknown }[]) {
+        setAll(cookiesToSet: { name: string; value: string; options: ResponseCookie }[]) {
           try {
-            cookiesToSet.forEach(({ name, value, options }: { name: string, value: string, options: any}) =>
+
+            cookiesToSet.forEach(({ name, value, options }: OptionSetting) =>
               cookieStore.set(name, value, options)
             )
           } catch {
