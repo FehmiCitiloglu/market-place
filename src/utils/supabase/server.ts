@@ -1,5 +1,5 @@
 import { createServerClient } from '@supabase/ssr'
-import { ResponseCookie } from 'next/dist/compiled/@edge-runtime/cookies'
+import { CookieSerializeOptions } from 'cookie'
 import { cookies } from 'next/headers'
 
 
@@ -7,7 +7,7 @@ import { cookies } from 'next/headers'
 type OptionSetting = {
   name: string
   value: string
-  options: ResponseCookie
+  options: Partial<CookieSerializeOptions>
 }
 
 export async function createClient() {
@@ -23,7 +23,7 @@ export async function createClient() {
         getAll() {
           return cookieStore.getAll()
         },
-        setAll(cookiesToSet: { name: string; value: string; options: ResponseCookie }[]) {
+        setAll(cookiesToSet: { name: string; value: string; options: OptionSetting['options'] }[]) {
           try {
 
             cookiesToSet.forEach(({ name, value, options }: OptionSetting) =>
