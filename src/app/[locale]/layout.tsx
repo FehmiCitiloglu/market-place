@@ -43,6 +43,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
+      <head>{/* Add any custom head elements here */}</head>
       <body
         className={
           inter.className +

@@ -19,11 +19,7 @@ const nextConfig: NextConfig = {
       },
     ],
     dangerouslyAllowSVG: true,
-  },
-  i18n: {
-    locales: ["en-US", "tr"],
-    defaultLocale: "en-US",
-  },
+  }
 };
 
 const withNextIntl = createNextIntlPlugin();
