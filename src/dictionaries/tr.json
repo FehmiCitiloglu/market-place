@@ -1,3 +1,32 @@
 {
-    
+    "details": {
+        "title": "Detaylar",
+        "description": "Detaylar",
+        "keywords": "Detaylar"
+    },
+    "detail": {
+        "title": "Detay",
+        "description": "Detay",
+        "keywords": "Detay"
+    },
+    "home": {
+        "title": "Anasayfa",
+        "description": "Anasayfa",
+        "keywords": "Anasayfa"
+    },
+    "about": {
+        "title": "Hakkımızda",
+        "description": "Hakkımızda",
+        "keywords": "Hakkımızda"
+    },
+    "contact": {
+        "title": "İletişim",
+        "description": "İletişim",
+        "keywords": "İletişim"
+    },
+    "notFound": {
+        "title": "Sayfa Bulunamadı",
+        "description": "Sayfa Bulunamadı",
+        "keywords": "Sayfa Bulunamadı"
+    }
 }
