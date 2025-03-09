@@ -2,9 +2,13 @@
 
 import { createClient } from "@/utils/supabase/client";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 export default function Home() {
+  const t = useTranslations();
+  const router = useRouter();
   const supabase = createClient();
   const [products, setProducts] = useState<Product[]>([]);
 
@@ -22,6 +26,10 @@ export default function Home() {
     fetchProducts();
   }, []);
 
+  const goProductDetail = (id: string) => {
+    router.push(`/products/${id}`);
+  };
+
   return (
     <div className="container mx-auto p-4">
       <h1 className="text-2xl font-bold mb-4">Products</h1>
@@ -38,6 +46,14 @@ export default function Home() {
               height={400}
               className="mb-4 rounded"
             />
+            <div>
+              <button
+                className="bg-blue-500 text-white px-4 py-2 rounded mr-2"
+                onClick={() => goProductDetail(product.id)}
+              >
+                {t("detail")}
+              </button>
+            </div>
           </div>
         ))}
       </div>
